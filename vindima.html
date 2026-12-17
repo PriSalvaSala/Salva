@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salva Pop ✨</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Salva Pop: prévia jogável de um treino curto da carta de vinhos e do quadro de alergénios para a equipa de sala. Cada quiz tem cinco perguntas, uma mascote em forma de rolha reage às respostas e os quilos de uva somam numa vindima. Parecido com uma lição de app de idiomas, em tons de papel, musgo e cortiça.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sala calorosa, direta, humor leve; nada de pressão.
+   IDEA: a vindima da equipa; cada prova é um cesto, cada acerto um quilo.
+   PICTURE: a Rolha com presilha de sálvia, sobre a vinha ao nascer do sol.
+   COLOUR and TYPE: papel #f3eee3, musgo #4d5a2c, tinto #7a2a35; Fraunces + Jost.
+   LAYOUT: uma coluna de telemóvel, centrada no iPad. */
+:root{--bg:#f3eee3;--sf:#fbf8f1;--ink:#3b2a1f;--mu:#6c5d50;--ln:#e3dac9;--ln2:#cdbfa8;--acc:#4d5a2c;--acc2:#b3bd9b;--uva:#7a2a35;--ok:#4d5a2c;--okbg:#e7ecd9;--no:#9b2a24;--nobg:#f6e3df;--sky1:#f7dcc0;--sky2:#fbf1e2;--hill:#c9cfae;--hill2:#a9b486}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1b15;--sf:#24261d;--ink:#efe7d8;--mu:#b6ab99;--ln:#34362b;--ln2:#4a4c3e;--acc:#b9c494;--acc2:#6f7a52;--uva:#c97a88;--ok:#b9c494;--okbg:#2c3322;--no:#e59a8f;--nobg:#3a2522;--sky1:#3a3550;--sky2:#2a2b26;--hill:#3c4330;--hill2:#4b5539}}
+:root[data-theme=dark]{--bg:#1a1b15;--sf:#24261d;--ink:#efe7d8;--mu:#b6ab99;--ln:#34362b;--ln2:#4a4c3e;--acc:#b9c494;--acc2:#6f7a52;--uva:#c97a88;--ok:#b9c494;--okbg:#2c3322;--no:#e59a8f;--nobg:#3a2522;--sky1:#3a3550;--sky2:#2a2b26;--hill:#3c4330;--hill2:#4b5539}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:480px;margin:0 auto;padding:14px 18px 40px}
+.top{display:flex;align-items:baseline;justify-content:space-between;padding:4px 2px 12px}
+.mark{text-decoration:none;color:inherit;font:600 20px/1 Jost,sans-serif;letter-spacing:.14em}
+.tag{font-size:13px;color:var(--mu)}
+h1,h2,.ser{font-family:Fraunces,Georgia,serif;font-weight:400}
+h1{font-size:32px;line-height:1.08;margin:0}
+h2{font-size:22px;margin:26px 0 10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:18px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--acc);color:var(--sf);font-weight:500;font-size:17px;padding:12px 16px}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ln2)}
+.btn:focus-visible,.opt:focus-visible,.cat:focus-visible,.x:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+/* vindima */
+.scene{position:relative;height:190px;border-radius:18px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 80%)}
+.scene svg.bg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.sun{position:absolute;left:7%;top:26px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff3cf,#f2c66d 70%);box-shadow:0 0 40px 10px rgba(242,198,109,.35)}
+.sun.rise{animation:rise 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(120px);opacity:.3}to{transform:none;opacity:1}}
+.mas{position:absolute;right:16px;bottom:8px;width:108px}
+.mas svg{display:block;width:100%;height:auto;overflow:visible}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.bub{position:absolute;right:120px;bottom:96px;max-width:52%;background:var(--sf);border:1px solid var(--ln);border-radius:14px 14px 4px 14px;padding:7px 11px;font:italic 16px/1.25 Fraunces,serif}
+.kg{display:flex;align-items:baseline;gap:8px;margin:14px 2px 6px}
+.kg b{font:600 34px/1 Fraunces,serif}
+.bar{height:10px;border-radius:6px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--uva);border-radius:6px;transition:width .8s ease}
+.sm{font-size:14px;color:var(--mu)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;text-align:center}
+.day{font-size:12px;color:var(--mu)}
+.dot{width:26px;height:26px;margin:4px auto 0;border-radius:50%;border:1.5px dashed var(--ln2)}
+.dot.on{border:0;background:radial-gradient(circle at 35% 35%,#c98a93,var(--uva) 60%)}
+.dot.hoje{border:2px solid var(--acc)}
+.dot.folga{border:0;font-size:11px;line-height:26px;width:auto;color:var(--mu)}
+.com li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.com li:last-child{border:0}
+.com li.pago span:last-child{font-weight:500}
+.com ul{list-style:none;margin:0;padding:0}
+.chk{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ln2);display:grid;place-items:center;font-size:14px;color:var(--sf)}
+.chk.on{background:var(--acc);border-color:var(--acc)}
+.cats{display:flex;flex-direction:column}
+.cat{display:flex;align-items:baseline;gap:8px;width:100%;min-height:48px;padding:10px 2px;background:none;border:0;border-bottom:1px solid var(--ln);text-align:left;font-size:18px}
+.cat span:first-child{font-family:Fraunces,serif}
+.cat .lead{flex:1;border-bottom:1.5px dotted var(--ln2);transform:translateY(-4px)}
+.cat.ale span:first-child{color:#c2410c}
+.wl .rec{margin-top:8px}.wl .rec .rw{font-weight:600;display:block;color:var(--uva)}
+.foot{margin-top:24px;font-size:13px;color:var(--mu)}
+/* v224 (10 dez, Pri): Montar a mesa e Aprender a harmonizar saíram da página Pratos da app e vivem aqui, sem pontos */
+.cat.mesa span:first-child,.cat.apr span:first-child{color:var(--acc)}
+.mlbl{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ln2);background:var(--sf);color:var(--ink);font:inherit;font-size:15px;text-align:left}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--sf)}
+.mres{margin-top:18px}
+/* 11 dez (Pri): Montar a mesa num só olhar: pratos em 2 colunas e o vinho preso em baixo, sempre à vista */
+.mrow .mlbl{margin-top:14px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid .chip{border-radius:14px;min-height:52px;font-size:14.5px;line-height:1.25;padding:8px 12px}
+.mdock{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;z-index:5;background:var(--sf);border:1px solid var(--ln2);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:12px 18px calc(12px + env(safe-area-inset-bottom));max-height:40vh;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.mdock.on{transform:none}
+.mdock .mres{margin-top:0}
+.mdock .dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
+.mdock .dh span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:500}
+.mdock .dh em{font-style:normal;font-size:13px;color:var(--mu)}
+.mdock .mw{margin-bottom:8px}.mdock .mw p{font-size:14.5px}
+.mdock .mw b{font-size:20px;color:var(--ink)}
+@media (min-width:600px){.mrow{display:flex;gap:28px}}
+@media (min-width:700px){.mgrid{grid-template-columns:1fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.mdock{transition:none}}
+.mw{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:var(--sf)}
+.mw b{font:600 18px/1.2 Fraunces,serif;display:block}
+.mw .sm{display:block;margin-top:2px}
+.mw p{margin:6px 0 0;font-size:15px}
+.mw .casa{display:inline-block;margin-top:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:500}
+.mnota{font-size:14.5px;color:var(--mu);margin:4px 0 12px}
+.ap{border:1px solid var(--ln);border-radius:16px;background:var(--sf);margin:0 0 10px}
+.ap summary{list-style:none;cursor:pointer;padding:14px 16px;min-height:44px}
+.ap summary::-webkit-details-marker{display:none}
+.ap summary b{font:600 18px/1.2 Fraunces,serif;display:block}
+.ap summary .sm{display:block;margin-top:2px}
+.ap .in{padding:0 16px 14px;font-size:15px}
+.ap .in p{margin:6px 0}
+.ap .fz{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0}
+.ap .fz em{font-style:normal;font-weight:500;color:var(--acc)}
+.ap .fx2{font-size:12.5px;color:var(--mu)}
+.ap .fx2 a{color:inherit}
+.ap.err summary b::before{content:"✕ ";color:var(--no)}
+/* prova */
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln2);background:none;font-size:20px;flex:none}
+.prog{display:flex;gap:8px;flex:1;justify-content:center}
+.g{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--ln2)}
+.g{position:relative}
+.g.ok::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #f3dc96;opacity:0;animation:ring .6s ease-out}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.g.ok{border:0;background:radial-gradient(circle at 35% 35%,#c98a93,var(--uva) 60%);animation:pop .4s}
+.g.no{border:1.5px solid var(--acc2);background:var(--okbg)}
+.g.cur{border:2px solid var(--acc)}
+@keyframes pop{40%{transform:scale(1.35)}}
+.qhead{display:flex;align-items:flex-end;gap:10px;margin-bottom:4px}
+.qhead .mas{position:relative;right:auto;bottom:auto;width:86px;flex:none}
+.qb{font:italic 17px/1.3 Fraunces,serif;padding:8px 12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px 14px 14px 4px;margin-bottom:28px}
+.kick{font-size:13px;color:var(--mu);margin-bottom:4px}
+.qt{font:600 24px/1.15 Fraunces,serif;margin:0 0 6px}
+.qq{font-size:18px;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{min-height:54px;border-radius:14px;border:1.5px solid var(--ln2);background:var(--sf);text-align:left;padding:12px 16px;font-size:17px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;border-radius:18px;padding:16px;animation:up .35s ease both}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb b{display:block;font:600 19px/1.2 Fraunces,serif;margin-bottom:4px}
+.fb p{margin:0 0 14px}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.jump{animation:jump .7s cubic-bezier(.3,.7,.3,1)}
+@keyframes jump{30%{transform:translateY(-26px) scale(.96,1.05)}60%{transform:translateY(0) scale(1.06,.94)}80%{transform:scale(.98,1.02)}}
+.tilt{animation:tilt .8s ease}
+@keyframes tilt{25%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}}
+.plus{position:absolute;left:96%;top:14px;font:600 16px Jost,sans-serif;color:var(--uva);white-space:nowrap;pointer-events:none}
+/* fim */
+.end{text-align:center;padding-top:20px}
+.end .mas{position:relative;right:auto;bottom:auto;width:150px;margin:24px 0 8px}
+.endrow{display:flex;justify-content:center;align-items:flex-end;gap:14px}.taca.tacaE{margin:0 0 14px;width:66px;align-self:flex-end}
+.saude{font:600 44px/1 Fraunces,serif;margin:6px 0 8px}
+.res{font-size:19px;margin:0 0 6px}
+.sub2{font:600 28px/1.1 Fraunces,serif;margin:0 0 10px}
+.pro{font:600 22px/1.2 Fraunces,serif;color:var(--uva);margin:0 0 8px}
+.burst{position:absolute;left:50%;top:40%;width:12px;height:12px;border-radius:50%;pointer-events:none}
+.popw{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font:600 26px Fraunces,serif;color:var(--uva);opacity:0}
+.stack>*+*{margin-top:10px}
+/* cartas */
+.segs{display:flex;gap:6px;flex:1}
+.segs i{flex:1;height:6px;border-radius:4px;background:var(--ln)}
+.segs i.on{background:var(--acc)}
+.cn{text-align:center;font-size:13px;color:var(--mu);margin:2px 0 12px}
+.ct{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ct h1{font-size:28px}
+.ico{flex:none;width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid var(--ln2);display:grid;place-items:center}
+.wl{list-style:none;margin:8px 0 0;padding:0}
+.wl li{padding:12px 0;border-top:1.5px dashed var(--ln2)}
+.wl b{display:block;font:600 19px/1.2 Fraunces,serif;color:var(--uva);margin-bottom:2px}
+.wl .ale b{color:var(--ink)}
+.note{position:relative;margin-top:16px;background:var(--bg);border-radius:16px;padding:22px 18px 18px;font:italic 20px/1.45 Fraunces,serif;color:var(--uva)}
+.note:before{content:"";position:absolute;left:50%;top:-8px;width:70px;height:16px;margin-left:-35px;background:#c9a24a;opacity:.6;transform:rotate(-2deg)}
+.navb{display:flex;gap:10px;margin-top:18px}
+.navb .sec{flex:0 0 38%}
+.ready{text-align:center;padding-top:16px}
+.ready .big{font:600 64px/1 Fraunces,serif;color:var(--uva)}
+.ready .rw{display:flex;align-items:center;gap:12px;text-align:left;margin:18px 0 26px}
+.ready .rw .mas{position:relative;right:auto;bottom:auto;width:96px;flex:none}
+.ready .rw .qb{margin:0}
+.cards-in{animation:up .3s ease both}
+/* 12 dez (Pri): Dúvidas da sala em flash cards: a pergunta na frente, a resposta no verso */
+.cat.sala span:first-child{color:var(--acc)}
+.fc-e{font-size:26px;line-height:1}
+/* 17 dez: mini-curso */
+.dic{border-top:1.5px dashed var(--ln2);padding:2px 0}.dic:last-of-type{border-bottom:1.5px dashed var(--ln2)}
+.dic summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-size:17px}.dic summary::-webkit-details-marker{display:none}
+.dic summary:after{content:"+";margin-left:auto;color:var(--mu);font-size:20px}.dic[open] summary:after{content:"–"}
+.dic .fc-e{font-size:20px}.dic p{margin:4px 0 10px}.dic .note{font-size:17px;margin:14px 0 10px}
+/* 17 dez, 2.ª volta: desenhos do "Como se faz" da app nas fichas do mini-curso (mesmas cores) */
+:root{--esp:#a8892f;--bra:#76863a;--lar:#b56a2e;--ros:#b0707a;--tin:#7a2a35;--por:#6e4a2e;--a-fv:#a8464c;--a-cit:#b5992c;--a-ervas:#5b7a45;--a-tosta:#85603d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--esp:#d4b45a;--bra:#b8c26a;--lar:#e09a5c;--ros:#d99aa0;--tin:#d98a92;--por:#c9a07c;--a-fv:#e08a8a;--a-cit:#dcc45a;--a-ervas:#9cbf88;--a-tosta:#c9a07a}}
+:root[data-theme=dark]{--esp:#d4b45a;--bra:#b8c26a;--lar:#e09a5c;--ros:#d99aa0;--tin:#d98a92;--por:#c9a07c;--a-fv:#e08a8a;--a-cit:#dcc45a;--a-ervas:#9cbf88;--a-tosta:#c9a07a}
+.cu-art{background:var(--bg);border-radius:16px;padding:10px 0 4px;margin:-2px 0 14px}
+.cu-svg{display:block;width:100%;height:120px}
+.cu-h{font-size:28px;margin:0 0 2px}
+.sab{margin-top:16px;border:1.5px dashed var(--ln2);border-radius:16px;padding:12px 16px 14px}
+.sab .lbl{margin:0 0 4px;color:var(--acc)}.sab p{margin:0}
+.nc{margin-top:16px;padding:10px 14px 12px;border-left:3px solid var(--uva);background:var(--bg);border-radius:0 14px 14px 0}
+.nc .lbl{margin:0 0 2px}.nc b{display:block;font:600 18px/1.25 Fraunces,serif;color:var(--uva);margin-bottom:2px}.nc p{margin:0}
+.cpath{list-style:none;margin:6px 0 4px;padding:0;display:block;counter-reset:cp}
+.cpath li{position:relative;padding:0 0 10px 30px;counter-increment:cp}
+.cpath li:before{content:counter(cp);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--sf);font-size:12px;font-weight:600;display:grid;place-items:center}
+.cpath li:after{content:"";position:absolute;left:9px;top:23px;bottom:1px;width:2px;background:var(--ln2)}
+.cpath li:last-child{padding-bottom:0}.cpath li:last-child:after{display:none}
+.cat.cu span:first-child{color:var(--acc)}
+.lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500;margin:14px 0 4px}
+.fc-hint{color:var(--mu);margin:6px 0 16px}
+.fc-a{font-size:18px;line-height:1.5;margin:4px 0 0}
+.fc-tag{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500;margin:0 0 6px}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.mt{display:flex;align-items:center;gap:10px;min-height:64px;border-radius:14px;border:1.5px dashed var(--ln2);background:var(--sf);text-align:left;padding:10px 12px;font-size:16px;line-height:1.25}
+.mt .mn{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--ln2);display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff}
+.mt.on{border-style:solid;border-color:var(--mc)}.mt.on .mn{border:0;background:var(--mc)}
+.mt.sel{border-style:solid;border-color:var(--acc);box-shadow:0 0 0 3px var(--okbg)}
+.mt.okk{background:var(--okbg)}.mt.bad{background:var(--nobg)}
+.mt:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.ol{display:grid;gap:8px;margin-bottom:12px}.ot{width:100%;--mc:var(--acc)}.ot .ph2{color:var(--mu);font-style:italic}
+.oc{min-height:48px}
+.taca{flex:none;margin-left:auto;width:54px;align-self:flex-end;margin-bottom:22px}
+.taca svg{display:block;width:100%;height:auto;overflow:visible}
+.taca .vw{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-box:view-box}
+.spk{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:10}
+.uv{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c98a93,var(--uva) 60%);pointer-events:none;z-index:9}
+.sl{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ln2);border-radius:34px;background:var(--sf);min-height:68px;touch-action:none;overflow:hidden}
+.sl .opt{border:0;border-radius:0;background:none;min-height:68px;font-size:16px;line-height:1.2;padding:8px 36px 8px 18px;transition:background .2s}
+.sl .opt+.opt{text-align:right;padding:8px 18px 8px 36px}
+.sl .opt.hov{background:var(--okbg)}
+.sl .opt.ok{background:var(--okbg)}.sl .opt.no{background:var(--nobg)}
+.tok{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c98a93,var(--uva) 62%);box-shadow:0 3px 10px rgba(59,42,31,.25);cursor:grab;touch-action:none;display:grid;place-items:center;color:#fbf8f1;font-size:18px;z-index:2}
+.tok:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.slh{text-align:center;margin-top:8px}
+.oc{touch-action:none;cursor:grab}.oc.drag{opacity:.35}
+.ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;margin:0;box-shadow:0 8px 22px rgba(59,42,31,.25);transform-origin:center}
+.ot.over{border-color:var(--acc);border-style:solid;background:var(--okbg)}
+#cardBox{touch-action:pan-y}
+.fx{display:inline-block;margin:0 0 14px;color:var(--ink);font-weight:500;text-underline-offset:3px}
+.btn[disabled]{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:700px){.wrap{padding-top:28px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+</defs></svg>
+<div class="wrap">
+  <header class="top"><a class="mark" href="/app.html" onclick="if(history.length>1&&document.referrer){history.back();return false}" aria-label="Voltar ao Salva">‹ SALVA.</a><span class="tag">Pop ✨</span></header>
+
+  <main id="home">
+    <section class="card">
+      <div class="scene" id="scene">
+        <div class="sun" id="sun"></div>
+        <svg class="bg" viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 120 C80 96 150 110 220 100 C300 88 350 104 400 96 V190 H0Z" fill="var(--hill)"/>
+          <path d="M0 150 C90 126 190 140 260 128 C330 118 370 130 400 126 V190 H0Z" fill="var(--hill2)"/>
+          <g stroke="var(--acc)" stroke-width="2" opacity=".35" fill="none"><path d="M20 182 C80 160 130 150 200 146"/><path d="M60 190 C120 168 180 160 260 154"/><path d="M140 190 C200 172 260 166 330 160"/></g>
+        </svg>
+        <div class="bub" id="bub">Bom serviço, Time!</div>
+        <div class="mas bob" id="mHome"></div>
+      </div>
+      <div class="kg"><b id="kg">0</b><span id="kgu">quilos de uva</span></div>
+      <div class="bar" role="progressbar" aria-label="A caminho da 1.ª pipa" id="pipaBar"><i id="pipa"></i></div>
+      <div class="sm" id="pipaTxt" style="margin-top:6px"></div>
+      <div class="week" id="week"></div>
+      <div class="sm" id="dias" style="margin-top:10px;text-align:center"></div>
+    </section>
+
+    <h2>To-do list</h2>
+    <section class="card com"><ul id="com"></ul></section>
+
+    <div style="margin-top:18px" class="stack">
+      <button class="btn" id="go">Pop Quiz</button>
+      <button class="btn sec" id="dec" hidden></button>
+    </div>
+
+    <h2>Prova o que sabes</h2><p class="sm" style="margin:-4px 0 6px">Leia 3 cards e responda! Trend Topics: Carta Nova!</p>
+    <nav class="cats" id="cats" aria-label="Categorias"></nav>
+
+    <h2>Dúvidas da sala</h2><p class="sm" style="margin:-4px 0 6px">O que a equipa pergunta no serviço. Vire, leia e responda.</p>
+    <nav class="cats" id="sala" aria-label="Dúvidas da sala"></nav>
+
+    <h2 id="como">Como se faz</h2><p class="sm" style="margin:-4px 0 6px">Da vinha ao copo, em quatro lições curtas. E o dicionário, para consultar quando precisar.</p>
+    <nav class="cats" id="curso" aria-label="Como se faz"></nav>
+
+    <h2>No serviço</h2><p class="sm" style="margin:-4px 0 6px">Sem pontos: para consultar quando a mesa pede.</p>
+    <nav class="cats" id="serv" aria-label="No serviço">
+      <button class="cat mesa" data-s="mesa"><span>Montar a mesa</span><span class="lead"></span><span class="sm">vinho</span></button>
+      <button class="cat apr" data-s="apr"><span>Aprender a harmonizar</span><span class="lead"></span><span class="sm">porquês</span></button>
+    </nav>
+
+    <p class="foot">As perguntas saem da carta de inverno, do quadro de alergénios da cozinha (10 dez), das dúvidas da sala e das fichas de “Como se faz”. O progresso fica guardado só neste aparelho, e a meta da pipa ainda pode mudar.</p>
+  </main>
+
+  <main id="play" hidden>
+    <div class="ph"><button class="x" id="sair" aria-label="Sair do quiz">×</button><div class="prog" id="prog"></div><span style="width:44px"></span></div>
+    <div class="qhead"><div class="mas" id="mPlay"></div><div class="qb" id="qb">Vamos lá!</div><div class="taca" id="taca" aria-hidden="true"></div></div>
+    <section class="card">
+      <div class="kick" id="kick"></div>
+      <h1 class="qt" id="qt"></h1>
+      <p class="qq" id="qq"></p>
+      <div class="opts" id="opts"></div>
+      <div id="fb"></div>
+    </section>
+  </main>
+
+  <main id="cards" hidden>
+    <div class="ph"><button class="x" id="sair2" aria-label="Sair do quiz">×</button><div class="segs" id="segs"></div></div>
+    <div class="cn" id="cn"></div>
+    <section class="card cards-in" id="cardBox"></section>
+    <div class="navb"><button class="btn sec" id="cPrev">Voltar</button><button class="btn" id="cNext">Próxima</button></div>
+  </main>
+
+  <main id="mesa" hidden>
+    <div class="ph"><button class="x" id="sair3" aria-label="Voltar">×</button><h1 class="qt" style="margin:0">Montar a mesa</h1></div>
+    <p class="sm" style="margin:0">Toque nos pratos que a mesa pediu. O vinho que recomendamos aparece logo em baixo, mas o gosto de quem está na mesa vem primeiro.</p>
+    <div class="mrow"><div><span class="mlbl">Como vão beber</span><div class="chips" id="mM"></div></div><div><span class="mlbl">A mesa prefere</span><div class="chips" id="mC"></div></div></div>
+    <span class="mlbl">O que a mesa pediu</span><div class="mgrid" id="mP"></div>
+    <div class="mdock" id="mD" aria-live="polite"><div class="dh"><span>O vinho da mesa</span><em id="mDn"></em></div><div class="mres" id="mR"></div></div>
+  </main>
+
+  <main id="dic" hidden>
+    <div class="ph"><button class="x" id="sair5" aria-label="Voltar">×</button><h1 class="qt" style="margin:0">Dicionário do vinho</h1></div>
+    <p class="sm" style="margin:0 0 12px">As palavras que aparecem nas fichas. Toque numa para ver o que quer dizer, como explicar à mesa e em que vinhos da carta está.</p>
+    <div id="dL"></div>
+    <button class="btn" id="dTreino" type="button" style="margin-top:18px">Treinar com flash cards</button>
+  </main>
+
+  <main id="apr" hidden>
+    <div class="ph"><button class="x" id="sair4" aria-label="Voltar">×</button><h1 class="qt" style="margin:0">Aprender a harmonizar</h1></div>
+    <p class="sm" style="margin:0 0 14px">O que cada prato faz com o vinho. Toque num cartão para ver o que escolher.</p>
+    <div id="aE"></div>
+    <h2>Escolhas que dão errado</h2>
+    <div id="aR"></div>
+    <p class="foot">Harmonização é sugestão, não lei: o gosto do cliente vem sempre primeiro.</p>
+  </main>
+
+  <main id="ready" hidden class="ready">
+    <section class="card">
+      <div class="big" id="rN">5</div>
+      <h1 style="margin-top:6px">E aí, o que ficou?</h1>
+      <div class="rw"><div class="mas bob" id="mReady"></div><div class="qb" id="rTxt"></div></div>
+    </section>
+    <div class="stack" style="margin-top:18px;text-align:left"><button class="btn" id="rGo">Pop! Começar</button><button class="btn sec" id="rBack">Ler as fichas novamente</button></div>
+  </main>
+
+  <main id="end" hidden class="end">
+    <div class="endrow"><div class="mas" id="mEnd"><span class="popw" id="popw">POP!</span></div><div class="taca tacaE" id="tacaE" aria-hidden="true"></div></div>
+    <div class="saude" id="saude">Saúde ✨</div>
+    <div class="sub2" id="sub2" hidden>Saúde ✨</div>
+    <p class="res" id="res"></p>
+    <p class="pro" id="pro" hidden>Like a PRO!!!</p>
+    <p class="sm" id="res2"></p>
+    <div class="stack" style="margin-top:22px;text-align:left">
+      <button class="btn" id="again">Mais uma rodada?!</button>
+      <button class="btn sec" id="back">No, thanks</button>
+    </div>
+  </main>
+</div>
+<div id="porta" aria-live="polite">
+  <style>
+    #porta{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#f3eee3;
+      background:#1d2814 radial-gradient(80% 60% at 78% 18%,#26331c,#1d2814 72%);font:300 17px/1.55 "Chivo",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+    #porta::before{content:"";position:absolute;inset:0;pointer-events:none;background-size:200px 200px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .02' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .93 0 0 0 0 .85 0 0 0 .035 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .9' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .93 0 0 0 0 .85 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")}
+    #porta .pt-in{position:relative;max-width:340px;display:flex;flex-direction:column;align-items:center;animation:ptSobe .7s cubic-bezier(.2,.8,.2,1) both}
+    #porta .pt-anel{width:64px;height:64px;margin:0 0 22px;color:#f3eee3}
+    #porta .pt-ponto{transform-origin:50px 50px;animation:ptGira 2.4s cubic-bezier(.6,0,.4,1) infinite}
+    #porta.fora .pt-ponto{animation:none}
+    #porta .pt-marca{font:400 20px/1 "Jost",system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 18px;padding-left:.28em}
+    #porta .pt-marca em{font-style:normal;color:#d4685a;letter-spacing:0;margin-left:-.2em}
+    #porta #porta-txt{margin:0;color:#cdd1bb;min-height:1.55em}
+    #porta.fora #porta-txt{font:400 24px/1.25 "Baskervville",Georgia,serif;color:#f3eee3}
+    #porta #porta-link{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0;padding:16px 34px;min-height:54px;border-radius:12px;background:#f3eee3;color:#1d2814;
+      font:500 17px/1 "Jost",system-ui,sans-serif;letter-spacing:.03em;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.25),0 12px 24px -14px rgba(0,0,0,.55)}
+    #porta #porta-link[hidden]{display:none}
+    #porta #porta-link:focus-visible{outline:2px solid #d4685a;outline-offset:3px}
+    @keyframes ptGira{to{transform:rotate(360deg)}}
+    @keyframes ptSobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){#porta .pt-in,#porta .pt-ponto{animation:none}}
+  </style>
+  <div class="pt-in">
+    <svg class="pt-anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2.2"/><g class="pt-ponto"><circle cx="61" cy="41" r="9.5" fill="#d4685a"/></g></svg>
+    <div class="pt-marca">Salva<em>.</em></div>
+    <p id="porta-txt">A abrir…</p>
+    <a id="porta-link" href="/entrar-teste/" hidden>Entrar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div>
+<script src="/entrar-teste/vendor/supabase-js-2.120.0.js"></script>
+<script>
+(function () {
+  'use strict';
+  var txt = document.getElementById('porta-txt'), lnk = document.getElementById('porta-link');
+  function fora(msg) { txt.textContent = msg; lnk.hidden = false; document.getElementById('porta').className = 'fora'; }
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  var sb = window.supabase.createClient('https://yoeylzjefkfqqjuaoxvr.supabase.co', 'sb_publishable_JkSlsywa1wVAKJcTHQHI2Q_qE_NOVLi', {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+  });
+  (async function () {
+    try {
+      var s = await sb.auth.getSession();
+      if (!s.data || !s.data.session) { fora('Para abrir o Salva, entre com o seu email.'); return; }
+      try { localStorage.setItem('salva_ultimo_uso', String(Date.now())); } catch (e) {}
+      var m = await sb.from('membros').select('casa_id').limit(1);
+      if (m.error || !m.data || !m.data.length) { fora('Este acesso já não está ativo. Fale com o admin da sua casa.'); return; }
+      var k = await sb.from('conteudo').select('dados').eq('casa_id', m.data[0].casa_id).eq('chave', 'chave_app').maybeSingle();
+      if (k.error || !k.data) { fora('Não consegui abrir o Salva. Tente de novo daqui a pouco.'); return; }
+      var r = await fetch('vindima.bin?v=axnsUWPD', { cache: 'force-cache' });
+      if (!r.ok) { fora('Não consegui carregar o Salva. Veja a ligação à internet.'); return; }
+      var buf = new Uint8Array(await r.arrayBuffer());
+      var chave = await crypto.subtle.importKey('raw', b64(k.data.dados.k), 'AES-GCM', false, ['decrypt']);
+      var claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, chave, buf.slice(12));
+      var partes = JSON.parse(new TextDecoder().decode(claro));
+      partes.forEach(function (codigo) {
+        var el = document.createElement('script');
+        el.textContent = codigo;
+        document.body.appendChild(el);
+      });
+      document.getElementById('porta').remove();
+    } catch (e) {
+      fora('Não consegui abrir o Salva neste aparelho. Atualize a página.');
+    }
+  })();
+})();
+</script>
+
+</body>
+</html>

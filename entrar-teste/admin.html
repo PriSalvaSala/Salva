@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Salva · Acessos (protótipo)</title>
+<style>
+  :root{--bg:#f3eee3;--ink:#3b2a1f;--muted:#6c5d50;--line:#e3dac9;--accent:#4d5a2c;--card:#fbf8f1;--alert:#c2410c}
+  @media (prefers-color-scheme:dark){:root{--bg:#1a1b15;--ink:#efe7d8;--muted:#b3a894;--line:#32352a;--accent:#b9c494;--card:#23251c;--alert:#f08a5d}}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+  main{max-width:420px;margin:0 auto;padding:48px 20px 40px}
+  .marca{font:600 22px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;color:var(--accent);margin:0 0 32px}
+  h1{font-size:26px;line-height:1.2;margin:0 0 8px;font-weight:600}
+  p{margin:0 0 16px;color:var(--muted)}
+  label{display:block;font-size:15px;margin:0 0 6px;color:var(--ink)}
+  input{width:100%;font-size:18px;padding:14px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
+  input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #codigo{font-size:28px;letter-spacing:.35em;text-align:center;font-variant-numeric:tabular-nums}
+  button{display:block;width:100%;margin:16px 0 0;padding:15px;font-size:17px;font-weight:600;border:0;border-radius:10px;background:var(--accent);color:var(--bg);-webkit-appearance:none;appearance:none;cursor:pointer}
+  button.secundario{background:transparent;color:var(--accent);border:1px solid var(--line);font-weight:400}
+  button[disabled]{opacity:.55}
+  .cartao{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+  .cartao b{color:var(--ink)}
+  .erro{color:var(--alert);min-height:1.4em;margin:12px 0 0;font-size:15px}
+  .nota{font-size:13px;color:var(--muted);margin-top:28px}
+  [hidden]{display:none!important}
+
+  main{max-width:560px}
+  h2{font-size:19px;margin:28px 0 8px;font-weight:600}
+  select{width:100%;font-size:17px;padding:13px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
+  .linha{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+  .linha:first-child{border-top:0}
+  .linha .quem{min-width:0;overflow-wrap:anywhere}
+  .linha small{display:block;color:var(--muted);font-size:14px}
+  .linha button{width:auto;margin:0;padding:8px 12px;font-size:15px;flex:none}
+  .campo{margin-top:12px}
+  .ok{color:var(--accent);min-height:1.4em;margin:12px 0 0;font-size:15px}
+  #link-aparelho{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">SALVA.</div>
+
+  <section id="ecra-fora" hidden>
+    <h1>Só para o admin da casa</h1>
+    <p>Entre primeiro com o seu email.</p>
+    <p><a href="./">Ir para a entrada</a></p>
+  </section>
+
+  <section id="ecra-admin" hidden>
+    <h1>Acessos · <span id="nome-casa"></span></h1>
+    <p>Quem pode abrir o Salva desta casa.</p>
+
+    <div class="cartao" id="lista"></div>
+    <div class="erro" id="erro-lista" role="alert"></div>
+
+    <h2>Convidar alguém</h2>
+    <p>A pessoa entra com o próprio email e recebe um código. Não precisa de senha.</p>
+    <form id="form-convite" class="cartao">
+      <label for="c-nome">Nome</label>
+      <input id="c-nome" type="text" autocomplete="off" placeholder="ex.: Kelly Souza">
+      <div class="campo"><label for="c-email">Email</label>
+      <input id="c-email" type="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off" required></div>
+      <div class="campo"><label for="c-papel">Pode</label>
+      <select id="c-papel"><option value="equipa">Consultar (equipa)</option><option value="admin">Consultar e gerir acessos (admin)</option></select></div>
+      <button id="btn-convidar" type="submit">Convidar</button>
+      <div class="ok" id="ok-convite" role="status"></div>
+      <div class="erro" id="erro-convite" role="alert"></div>
+    </form>
+
+    <h2>Ligar um aparelho da sala</h2>
+    <p>Para o iPad ou o telemóvel do restaurante. Fica só a consultar, sem email.</p>
+    <form id="form-aparelho" class="cartao">
+      <label for="a-nome">Nome do aparelho</label>
+      <input id="a-nome" type="text" autocomplete="off" value="iPad da sala">
+      <button id="btn-aparelho" type="submit">Criar link de ligação</button>
+      <div id="caixa-link" hidden>
+        <p style="margin-top:14px">Abra este link <b>no aparelho</b> nos próximos 10 minutos. Só funciona uma vez.</p>
+        <div id="link-aparelho"></div>
+        <button class="secundario" id="btn-copiar" type="button">Copiar link</button>
+      </div>
+      <div class="erro" id="erro-aparelho" role="alert"></div>
+    </form>
+
+    <p class="nota"><a href="./">Voltar</a> · Protótipo de teste.</p>
+  </section>
+</main>
+
+<script src="vendor/supabase-js-2.120.0.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://yoeylzjefkfqqjuaoxvr.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_JkSlsywa1wVAKJcTHQHI2Q_qE_NOVLi'; // pública por desenho; quem protege é o RLS
+  var $ = function (id) { return document.getElementById(id); };
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+  });
+  var casa = null, eu = null;
+  var PAPEIS = { dona: 'dona', admin: 'admin', equipa: 'equipa', aparelho: 'aparelho da sala' };
+
+  function quando(d) {
+    if (!d) return 'ainda não entrou';
+    var dt = new Date(d);
+    return 'último acesso ' + dt.toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' });
+  }
+
+  function el(tag, txt) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; return e; }
+
+  async function carregar() {
+    $('erro-lista').textContent = '';
+    var r = await sb.rpc('listar_acessos', { c: casa });
+    var lista = $('lista'); lista.innerHTML = '';
+    if (r.error) { $('erro-lista').textContent = 'Não consegui ler a lista. Tente de novo.'; return; }
+    if (!r.data.length) { lista.appendChild(el('p', 'Ainda ninguém.')); return; }
+    r.data.forEach(function (a) {
+      var linha = el('div'); linha.className = 'linha';
+      var q = el('div'); q.className = 'quem';
+      var titulo = a.papel === 'aparelho' ? (a.nome_aparelho || 'Aparelho da sala') : (a.nome || a.email);
+      q.appendChild(el('b', titulo));
+      var det = [];
+      if (a.papel !== 'aparelho' && a.nome && a.email) det.push(a.email);
+      det.push(PAPEIS[a.papel] || a.papel);
+      det.push(a.pendente ? 'convite à espera do 1.º acesso' : quando(a.ultimo_acesso));
+      if (a.user_id && a.user_id === eu) det.push('você');
+      q.appendChild(el('small', det.join(' · ')));
+      linha.appendChild(q);
+      if (a.user_id !== eu) {
+        var b = el('button', a.pendente ? 'Cancelar' : 'Tirar acesso'); b.type = 'button'; b.className = 'secundario';
+        b.addEventListener('click', async function () {
+          if (!window.confirm((a.pendente ? 'Cancelar o convite de ' : 'Tirar o acesso de ') + titulo + '?')) return;
+          b.disabled = true;
+          var x = a.pendente ? await sb.rpc('cancelar_convite', { c: casa, e: a.email })
+                             : await sb.rpc('tirar_acesso', { c: casa, u: a.user_id });
+          if (x.error) { $('erro-lista').textContent = 'Não foi possível. Tente de novo.'; b.disabled = false; return; }
+          carregar();
+        });
+        linha.appendChild(b);
+      }
+      lista.appendChild(linha);
+    });
+  }
+
+  $('form-convite').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    $('ok-convite').textContent = ''; $('erro-convite').textContent = '';
+    var email = $('c-email').value.trim();
+    var nome = $('c-nome').value.trim();
+    $('btn-convidar').disabled = true;
+    var r = await sb.rpc('convidar', { c: casa, e: email, p: $('c-papel').value, n: nome || null });
+    $('btn-convidar').disabled = false;
+    if (r.error) {
+      $('erro-convite').textContent = /email/.test(r.error.message) ? 'Este email não parece certo.' : 'Não foi possível convidar. Tente de novo.';
+      return;
+    }
+    $('ok-convite').textContent = r.data === 'ativo'
+      ? (nome || email) + ' já tinha conta e ficou com acesso.'
+      : 'Convite guardado. Diga a ' + (nome || 'essa pessoa') + ' para abrir a entrada do Salva e escrever ' + email + '.';
+    $('c-email').value = ''; $('c-nome').value = '';
+    carregar();
+  });
+
+  $('form-aparelho').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    $('erro-aparelho').textContent = '';
+    var nome = $('a-nome').value.trim() || 'Aparelho da sala';
+    $('btn-aparelho').disabled = true;
+    var r = await sb.rpc('criar_convite_aparelho', { c: casa, nome: nome });
+    $('btn-aparelho').disabled = false;
+    if (r.error) { $('erro-aparelho').textContent = 'Não foi possível criar o link.'; return; }
+    var url = location.href.replace(/admin\.html.*$/, '') + '#aparelho=' + r.data;
+    $('link-aparelho').textContent = url;
+    $('caixa-link').hidden = false;
+  });
+
+  $('btn-copiar').addEventListener('click', function () {
+    var t = $('link-aparelho').textContent, b = this;
+    function feito() { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar link'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(feito, function () {});
+    else { var r = document.createRange(); r.selectNodeContents($('link-aparelho')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); feito(); } catch (e) {} }
+  });
+
+  (async function iniciar() {
+    var s = await sb.auth.getSession();
+    if (!s.data || !s.data.session) { $('ecra-fora').hidden = false; return; }
+    eu = s.data.session.user.id;
+    var m = await sb.from('membros').select('casa_id, papel, casas(nome)').eq('user_id', eu);
+    var meu = (m.data || []).filter(function (x) { return x.papel === 'admin' || x.papel === 'dona'; })[0];
+    if (!meu) { $('ecra-fora').hidden = false; return; }
+    casa = meu.casa_id;
+    $('nome-casa').textContent = (meu.casas && meu.casas.nome) || casa;
+    $('ecra-admin').hidden = false;
+    carregar();
+  })();
+})();
+</script>
+</body>
+</html>
