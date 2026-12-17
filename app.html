@@ -658,7 +658,7 @@ body.is-home .tb-ed{visibility:hidden}
 .qfoot{border-top:1px solid var(--line);padding-top:14px;margin:0 0 -24px;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .qfoot b{color:var(--alert-ink);font-weight:600}
 .gtag.ok{color:var(--accent-2);border-style:solid;border-color:var(--sage)}
-.qgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.qgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .qg{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--sage);border-radius:18px;padding:14px 16px}
 .qg h3{margin:0 0 6px;font-family:var(--display);font-size:18px;display:flex;align-items:center;gap:8px}
 .qg h3 small{font-size:13px;color:var(--muted);font-weight:600}
@@ -790,6 +790,10 @@ body.is-home .tb-ed{visibility:hidden}
 .qg ul{display:grid!important;grid-template-columns:1fr 1fr;column-gap:14px}
 .qg li{border-top:0!important;padding:6px 0!important}
 .qg li.hn{grid-column:1/-1}
+.qg .qgt{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-family:var(--display);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.qg h3+.qgt{margin-top:6px;padding-top:0;border-top:0}
+.qg .qgt+ul{margin-top:2px}
+@media (max-width:600px){.qg ul{grid-template-columns:1fr}}
 .qg .qn{font-size:13px!important}
 .qg-ok .qn::before{content:"! ";font-weight:700;color:var(--muted)}
 .qg .hint{margin:0 0 2px}
@@ -1480,8 +1484,8 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .cst-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;max-width:none;align-items:start}
   /* Alergénios: Pode e Não pode ocupam a largura; nomes em 3 colunas */
   .alerg .qgroups{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  .alerg .qg ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .alerg .qg li:nth-child(-n+3){border-top:0}
+  .alerg .qg ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .alerg .qg li:nth-child(-n+2){border-top:0}
   /* A carta: citação e números centrados; os 5 pilares em 3 colunas sem buracos */
   .letter{align-items:center;column-gap:56px}
   .letter blockquote{max-width:36ch}
@@ -1754,7 +1758,7 @@ details.hv-mais>summary,details.fora-d summary{min-height:44px}
       if (m.error || !m.data || !m.data.length) { fora('Este acesso já não está ativo. Fale com o admin da sua casa.'); return; }
       var k = await sb.from('conteudo').select('dados').eq('casa_id', m.data[0].casa_id).eq('chave', 'chave_app').maybeSingle();
       if (k.error || !k.data) { fora('Não consegui abrir o Salva. Tente de novo daqui a pouco.'); return; }
-      var r = await fetch('salva.bin?v=69Io06v3', { cache: 'force-cache' });
+      var r = await fetch('salva.bin?v=H4Y-XGUG', { cache: 'force-cache' });
       if (!r.ok) { fora('Não consegui carregar o Salva. Veja a ligação à internet.'); return; }
       var buf = new Uint8Array(await r.arrayBuffer());
       var chave = await crypto.subtle.importKey('raw', b64(k.data.dados.k), 'AES-GCM', false, ['decrypt']);

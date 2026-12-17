@@ -400,7 +400,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       if (m.error || !m.data || !m.data.length) { fora('Este acesso já não está ativo. Fale com o admin da sua casa.'); return; }
       var k = await sb.from('conteudo').select('dados').eq('casa_id', m.data[0].casa_id).eq('chave', 'chave_app').maybeSingle();
       if (k.error || !k.data) { fora('Não consegui abrir o Salva. Tente de novo daqui a pouco.'); return; }
-      var r = await fetch('vindima.bin?v=axnsUWPD', { cache: 'force-cache' });
+      var r = await fetch('vindima.bin?v=pMHXOG8P', { cache: 'force-cache' });
       if (!r.ok) { fora('Não consegui carregar o Salva. Veja a ligação à internet.'); return; }
       var buf = new Uint8Array(await r.arrayBuffer());
       var chave = await crypto.subtle.importKey('raw', b64(k.data.dados.k), 'AES-GCM', false, ['decrypt']);
