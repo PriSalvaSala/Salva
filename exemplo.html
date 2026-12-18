@@ -2270,7 +2270,7 @@ const SALA = [
 /* SALVA · EDIÇÃO DE EXEMPLO "Restaurante Salvia" (17–18 dez 2026, pedidos da Pri)
    Restaurante de exemplo, para mostrar o Salva por dentro sem login. Carta de pratos escolhida pela Pri (18 dez); ingredientes e alergénios a partir de receitas típicas.
    Vinhos reais com fichas e fontes (data.json); "Quem faz" com fontes nos perfis. Sem preços, sem login, sem contactos. */
-const EDICAO = {id:"exemplo", nome:"Restaurante Salvia", ed:P("Restaurante de exemplo · Porto","Sample restaurant · Porto"), versao:"exemplo-1", data:"2026-12-17"};
+const EDICAO = {id:"exemplo", nome:"Restaurante Salvia", ed:P("Restaurante Salvia · Porto","Restaurante Salvia · Porto"), versao:"exemplo-1", data:"2026-12-17"};
 const PRECOS_OK = false;
 const ALG_MOTIVO = true; /* 18 dez (Pri): no prato, o "Não pode" mostra o motivo (ex.: fritadeira compartilhada) */
 const ABAS_FECHADAS = ["vender","aromas","pop"];
@@ -2279,6 +2279,7 @@ const QUEM_FAZ = { /* textos de "Quem faz" neutros: na FIC há enólogos e enól
   ler:["Ler a história","Read the story"],
   sem:["Ainda não confirmamos quem faz este vinho.","We haven’t confirmed who makes this wine yet."],
   mais:["pessoas que fazem os vinhos da carta e como nasce cada estilo","people who make the wines on our list and how each style is born"]}; /* Pop é da edição Mito (ficheiro à parte, com login): fora do exemplo */
+const NAV_ORDEM = ["inicio","mito","comida","alergenios","vinhos","mulheres"]; /* 18 dez (Pri): a casa, depois o que mais se usa em serviço (pratos, alergénios), depois o grupo do vinho (Vinhos · Mapa · Quem faz) */
 const MAPA_SRC = "mapa-exemplo.html"; /* 17 dez (Pri): mapa próprio da FIC, montado com mapa/mk-mapa.py --casa exemplo */
 const SRC = {
   ue:{t:"Regulamento (UE) 1169/2011, Anexo II",u:"https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32011R1169"}
@@ -2296,7 +2297,7 @@ const CASA = {
   factos:[
     [P("Onde","Where"),P("Zona ribeirinha do Porto (endereço de exemplo)","Porto riverside (sample address)")],
     [P("Lugares","Seats"),P("42","42")],
-    [P("Horário","Opening hours"),P("Almoço das 12h às 15h e jantar das 19h às 23h · Fecha aos domingos","Lunch 12–3 pm and dinner 7–11 pm · Closed on Sundays")],
+    [P("O nome","The name"),P("Salvia é o nome latino da sálvia, a planta que deu nome ao Salva","Salvia is Latin for sage, the plant that gave Salva its name")],
     [P("Carta","Menu"),P("Bacalhau, polvo, peixe grelhado e pratos do Porto, como as tripas","Salt cod, octopus, grilled fish and Porto dishes such as tripe")]
   ],
   nome:P("Salvia é o nome latino da sálvia, a mesma planta que deu nome ao Salva.",
@@ -2311,27 +2312,17 @@ const CASA = {
   ],
   espaco:[
     [P("Madeira, cobre e preto e branco","Wood, copper and black and white"),P("Paredes de madeira escura, gravuras a preto e branco, toalhas brancas e um teto de cobre por cima das mesas. Ao fundo, a cozinha à vista. Enche rápido: avise na reserva se a mesa é grande.","Dark wood walls, black-and-white prints, white tablecloths and a copper ceiling over the tables. At the back, the open kitchen. It fills up fast: ask at booking if the party is large.")],
-    [P("Perto do rio","By the river"),P("Moradores e visitantes dividem a sala. Muitos chegam depois de um passeio pela Ribeira e querem saber o que é cada prato: explique sem pressa.","Locals and visitors share the room. Many arrive after a walk along the Ribeira and want to know what each dish is: explain without rushing.")],
-    [P("A lousa","The blackboard"),P("O prato do dia e o vinho a copo da semana estão escritos na lousa da entrada. É a primeira coisa que o cliente lê.","The dish of the day and the wine of the week by the glass are written on the blackboard at the door. It's the first thing guests read.")]
-  ],
-  dia:[
-    ["11h30",P("Briefing do almoço","Lunch briefing"),P("Prato do dia, o que falta na cozinha e mesas grandes. O prato do dia vai logo para a lousa da entrada.","Dish of the day, what the kitchen is out of and large tables. The dish of the day goes straight onto the blackboard at the door.")],
-    ["12h00",P("Abre a sala","Doors open"),P("Ao sentar cada mesa, diga o prato do dia e pergunte logo se há alergias ou restrições.","As you seat each table, say the dish of the day and ask straight away about allergies or restrictions.")],
-    ["15h00",P("Fecha o almoço","Lunch closes"),P("Repor copos, guardanapos e a mise en place da sala. Anote o que acabou, para o briefing do jantar.","Restock glasses, napkins and the room’s mise en place. Note what ran out, for the dinner briefing.")],
-    ["18h30",P("Briefing do jantar","Dinner briefing"),P("O que mudou desde o almoço: pratos que acabaram, o vinho a copo da semana e as alergias anotadas nas reservas.","What changed since lunch: dishes that ran out, the wine of the week by the glass and allergies noted on bookings.")],
-    ["19h00",P("Abre o jantar","Dinner opens"),P("Tire primeiro o pedido das mesas grandes, para a cozinha ganhar ritmo.","Take orders from large tables first, so the kitchen finds its rhythm.")]
+    [P("Perto do rio","By the river"),P("Moradores e visitantes dividem a sala. Muitos chegam depois de um passeio pela Ribeira e querem saber o que é cada prato: explique sem pressa.","Locals and visitors share the room. Many arrive after a walk along the Ribeira and want to know what each dish is: explain without rushing.")]
   ],
   regras:[
     P("Alergia ou intolerância: confirme sempre com a cozinha antes de anotar.","Allergy or intolerance: always check with the kitchen before taking the order."),
     P("Há uma só fritadeira. Tudo o que é frito passa pelo mesmo óleo.","There is only one fryer. Everything fried goes through the same oil."),
     P("Pedidos como “sem cebola”, “sem o ovo” ou “sem as tostas”: escreva na comanda e confirme com a cozinha.","Requests like “no onion”, “no egg” or “no crackers”: write them on the order and check with the kitchen."),
-    P("O prato do dia diz-se como está na lousa. Se acabou, diga logo à mesa, antes de ela escolher.","Say the dish of the day as it is on the blackboard. If it has run out, tell the table straight away, before they choose."),
     P("As entradas saem quando ficam prontas, não todas ao mesmo tempo.","Starters go out when they are ready, not all at once.")
   ],
   cozinha:P("Cozinha do Norte: bacalhau, polvo, peixe na grelha, carnes estufadas e doces de ovos e amêndoa. Há muitos fritos (bolinhos, pastéis, filetes, Narcisa) e muito alho e cebola, por isso pergunte sempre se há alguém com restrições à mesa.",
             "Northern cooking: salt cod, octopus, grilled fish, slow-cooked meat and egg-and-almond sweets. There are many fried dishes (cod cakes, pastries, fillets, Narcisa) and plenty of garlic and onion, so always ask whether anyone at the table has restrictions."),
   faq:[
-    [P("“Como funciona a carta?”","“How does the menu work?”"),P("“Comece por uma entrada. Depois, os pratos principais, e no fim uma sobremesa da casa. Ao almoço há também o prato do dia.”","“Start with a starter. Then the mains, and a house dessert to finish. At lunch there is also the dish of the day.”")],
     [P("“O polvo é rijo?”","“Is the octopus tough?”"),P("“Não: o polvo é cozido antes de ir ao forno ou à frigideira, por isso fica macio.”<br>Nos filetes, vem panado e frito; à Lagareiro, assado com azeite e alho.","“No: the octopus is boiled before it goes into the oven or the pan, so it stays tender.”<br>The fillets are breaded and fried; à Lagareiro, it is roasted with olive oil and garlic.")],
     [P("“O que são as tripas à moda do Porto?”","“What is Porto-style tripe?”"),P("“É um estufado de feijão-branco com tripas de vaca, enchidos e frango, com cominhos. Vem com arroz.”<br>É o prato da cidade: os portuenses são chamados “tripeiros” por causa dele.","“It’s a white bean stew with beef tripe, sausage and chicken, with cumin. It comes with rice.”<br>It’s the city’s dish: people from Porto are nicknamed “tripeiros” because of it.")],
     [P("“Tenho uma alergia. Podem confirmar os ingredientes?”","“I have an allergy. Can you check the ingredients?”"),P("“Claro. Vou confirmar com a cozinha antes de anotar.”<br>Veja o prato em <button type=\"button\" class=\"lnk\" data-tab=\"alergenios\">Alergénios</button> e confirme sempre com a cozinha.","“Of course. I’ll check with the kitchen before taking the order.”<br>Look the dish up in <button type=\"button\" class=\"lnk\" data-tab=\"alergenios\">Allergens</button> and always check with the kitchen.")],
@@ -2441,12 +2432,8 @@ const LP_QA = [
    a:P("Arouquesa é uma raça de vaca portuguesa, da serra de Arouca. Aqui vem assada no tacho, com cebola, alho e vinho branco, ou em bife grelhado. Pergunte o ponto do bife.","Arouquesa is a Portuguese cattle breed from the Arouca hills. Here it comes pot-roasted with onion, garlic and white wine, or as a grilled steak. Ask how the steak should be cooked."), go:{prato:"Vitela arouquesa"}},
   {m:"alergia|alergic|intoleran|allerg", t:P("Cliente com alergia","Guest with an allergy"),
    a:P("Diga: “Vou confirmar com a cozinha os ingredientes do prato.” Veja o quadro em Alergénios e confirme sempre com a cozinha antes de anotar.","Say: “I’ll check the ingredients with the kitchen.” Look at the chart in Allergens and always check with the kitchen before you take the order."), go:"alergenios"},
-  {m:"peixe do dia|prato do dia|fish of the day|dish of the day", t:P("Prato do dia","Dish of the day"),
-   a:P("É dito no briefing, antes do serviço, e fica escrito na lousa da entrada. Confirme antes de abrir a sala, para dizer sem hesitar.","It's given at the briefing, before service, and written on the blackboard at the door. Check before the doors open, so you can say it without hesitating.")},
   {m:"sobremesa.*(vinho|porto|beber|copo)|(vinho|porto|beber).*(sobremesa|doce)|digestiv|dessert wine", t:P("Vinho para a sobremesa","Wine with dessert"),
    a:P("Com os doces de ovos e amêndoa (toucinho do céu, pudim, doces tradicionais), recomendamos o Porto Dona Antónia Reserva Tawny. Com a tartelete de amêndoa, o Madeira Blandy’s Malmsey 5 anos. Servimos em dose de 60 ml.","With the egg and almond sweets (toucinho do céu, pudding, traditional sweets), we recommend the Dona Antónia Reserve Tawny Port. With the almond tartlet, Blandy’s 5 Year Old Malmsey Madeira. We pour 60 ml."), go:"vinhos"},
-  {m:"horario|que horas|fecha|abrem|almoco|domingo|opening hours|\\bclosed?\\b", t:P("Horário","Opening hours"),
-   a:P("Almoço das 12h às 15h e jantar das 19h às 23h. Fecha aos domingos.","Lunch from 12 to 3 pm and dinner from 7 to 11 pm. Closed on Sundays."), go:"mito"},
   {m:"porque salvia|por que salvia|nome (do restaurante|da casa)|the name", t:P("Por que Salvia","Why Salvia"), casa:"nome", go:"mito"}
 ];
 const FORT = [
@@ -2468,11 +2455,10 @@ const GESTURES = [
   {e:"🪄", t:P("Um gesto especial por turno","One special gesture per shift"), d:P("Em cada serviço, alguém fica com a missão de surpreender uma mesa e conta como foi no briefing seguinte. A equipa aprende com os melhores momentos.","Each service, someone gets the mission of surprising one table and tells the story at the next briefing. The team learns from its best moments.")}
 ];
 const DICAS = [
-  P("No peixe grelhado, confirme no briefing se há robalo ou sardinhas. As sardinhas têm espinhas: avise a mesa, sobretudo se houver crianças.","For the grilled fish, check at the briefing whether it’s sea bass or sardines. Sardines have bones: tell the table, especially if there are children."),
+  P("No peixe grelhado, confirme com a cozinha se há robalo ou sardinhas. As sardinhas têm espinhas: avise a mesa, sobretudo se houver crianças.","For the grilled fish, check with the kitchen whether it’s sea bass or sardines. Sardines have bones: tell the table, especially if there are children."),
   P("O arroz dos filetes de polvo é malandrinho: húmido, com caldo. Quem espera arroz seco deve saber antes de pedir.","The rice with the octopus fillets is malandrinho: moist, with broth. Guests expecting dry rice should know before ordering."),
   P("Bolinhos de bacalhau, pastéis de massa tenra, filetes de polvo e bacalhau à Narcisa são fritos na única fritadeira da cozinha: para quem não pode glúten, não pode.","Salt cod cakes, massa tenra pastries, octopus fillets and salt cod à Narcisa are fried in the kitchen’s only fryer: not for gluten-free guests."),
-  P("A sopa de legumes é vegana: batata, cenoura, abóbora, alho-francês, cebola, alho e azeite.","The vegetable soup is vegan: potato, carrot, pumpkin, leek, onion, garlic and olive oil."),
-  P("O prato do dia está na lousa da entrada. Leia antes do serviço, para o dizer sem hesitar.","The dish of the day is on the blackboard at the door. Read it before service, so you can say it without hesitating.")
+  P("A sopa de legumes é vegana: batata, cenoura, abóbora, alho-francês, cebola, alho e azeite.","The vegetable soup is vegan: potato, carrot, pumpkin, leek, onion, garlic and olive oil.")
 ];
 const FORA_T = {esp:P("Espumantes","Sparkling"), ros:P("Rosés e palhetes","Rosé and palhete"), bra:P("Brancos","Whites"), tin:P("Tintos","Reds")};
 const FORA = [];
@@ -2557,7 +2543,7 @@ const PRATOS = {
       {n:P("Peixe grelhado","Grilled fish"), d:P("Robalo ou sardinhas, conforme o dia","Sea bass or sardines, depending on the day"), quadro:"Peixe grelhado",
        h:{peso:1,gord:1,prot:"peixe", al:P("o peixe grelhado","the grilled fish"), por:P("Peixe na grelha, com sal grosso: simples e tostado.","Fish on the grill with coarse salt: simple and charred.")},
        leva:[P("robalo ou sardinhas","sea bass or sardines"),P("sal grosso","coarse salt"),P("batata cozida","boiled potatoes"),P("azeite","olive oil")],
-       termos:[{t:P("Como se faz:","How it’s made:"), d:P("o peixe vai inteiro à grelha, só com sal grosso, e vem com batata cozida e azeite.","the fish goes whole onto the grill with just coarse salt and comes with boiled potatoes and olive oil.")}], nota:P("Qual é o peixe do dia? Confirme no briefing. As sardinhas têm espinhas: avise a mesa.","Which fish today? Check at the briefing. Sardines have bones: tell the table.")}
+       termos:[{t:P("Como se faz:","How it’s made:"), d:P("o peixe vai inteiro à grelha, só com sal grosso, e vem com batata cozida e azeite.","the fish goes whole onto the grill with just coarse salt and comes with boiled potatoes and olive oil.")}], nota:P("Robalo ou sardinhas? Confirme com a cozinha. As sardinhas têm espinhas: avise a mesa.","Sea bass or sardines? Check with the kitchen. Sardines have bones: tell the table.")}
     ]},
     {id:"carnes", t:P("Carnes","Meat"), dica:null, pratos:[
       {n:P("Tripas à moda do Porto","Porto-style tripe"), d:P("O prato mais emblemático do Porto","Porto’s most emblematic dish"), quadro:"Tripas à moda do Porto",
@@ -2694,13 +2680,12 @@ function pMito(){
 @media (min-width:900px){.exarc{max-width:380px}}
 </style><section class="panel mito">
     <div class="mhero">
-      <div class="sec-h"><div class="eyebrow">${L("A história desta casa","The story of this house")}</div><h2>Restaurante Salvia</h2>
-      <p>${L("Um restaurante na zona ribeirinha do Porto, com cozinha do Norte: bacalhau, polvo, peixe na grelha e as tripas da cidade. A casa é inventada, mas o Salva é este mesmo: a app que a equipa abre no telemóvel ou no iPad, a meio do serviço, quando a mesa pergunta e a resposta tem de vir logo.","A restaurant by the river in Porto, with northern cooking: salt cod, octopus, grilled fish and the city’s tripe. The house is made up, but Salva is exactly this: the app the team opens on a phone or iPad, mid-service, when the table asks and the answer has to come straight away.")}</p></div>
+      <div class="sec-h"><div class="eyebrow">${L("Demonstração do Salva","A Salva demo")}</div><h2>Restaurante Salvia</h2>
+      <p>${L("Um restaurante de exemplo no Porto, com cozinha do Norte, para você ver o Salva por dentro. O Salva é a app que a equipa de sala abre no telemóvel ou no iPad, a meio do serviço, quando a mesa pergunta e a resposta tem de vir logo.","A sample restaurant in Porto, with northern cooking, so you can see Salva from the inside. Salva is the app the floor team opens on a phone or iPad, mid-service, when the table asks and the answer has to come straight away.")}</p></div>
       ${IMGS["ex-capa"]?`<figure class="exarc"><div class="exarc-f"><img src="${IMGS["ex-capa"]}" alt="${esc(L("A sala: paredes de madeira escura, gravuras a preto e branco, mesas com toalha branca e a cozinha ao fundo","The dining room: dark wood walls, black-and-white prints, white-clothed tables and the kitchen at the back"))}" loading="lazy"></div><figcaption><span><i>Fig. 1</i>${L("A sala","The room")}</span><span>${L("Imagem ilustrativa","Illustrative image")}</span></figcaption></figure>`:""}
       <dl class="mfacts">${CASA.factos.map(([k,v])=>`<div><dt>${tx(k)}</dt><dd>${tx(v)}</dd></div>`).join("")}</dl>
     </div>
-    <div class="mbox"><div class="eyebrow">${L("Tudo conferido","All checked")}</div><h3 class="mvh">${L("Se não está confirmado, não entra","If it isn’t confirmed, it isn’t in")}</h3><p>${L("Antes de um prato aparecer no Salva, eu vou à casa e confiro tudo com a cozinha: o que leva, como se faz e o que cada pessoa pode ou não comer. Nos vinhos, cada ficha tem fontes. Assim a equipa pode confiar no que lê e responder com segurança.","Before a dish appears in Salva, I visit the house and check everything with the kitchen: what’s in it, how it’s made and what each guest can or can’t eat. For the wines, every sheet has sources. So the team can trust what it reads and answer with confidence.")}</p></div>
-    <div class="exsv"><div class="sec-h"><div class="eyebrow">${L("O Salva em serviço","Salva in service")}</div><h2>${L("O que o Salva faz pela sua equipa","What Salva does for your team")}</h2></div>
+    <div class="exsv"><div class="sec-h"><div class="eyebrow">${L("1 · O Salva em serviço","1 · Salva in service")}</div><h2>${L("O que o Salva faz pela sua equipa","What Salva does for your team")}</h2></div>
     <div class="mbox"><div class="eyebrow">${L("À mesa","At the table")}</div><ul class="exfeat">
       <li><b>${L("A lupa.","The search.")}</b> ${L("“O polvo é rijo?”, “Lagareiro ou Narcisa?”, “tem algo sem glúten?”. Escreva a dúvida como o cliente disse e a resposta aparece na hora.","“Is the octopus tough?”, “Lagareiro or Narcisa?”, “anything gluten-free?”. Type the question the way the guest asked it and the answer appears straight away.")}</li>
       <li><b>${L("Alergénios sem sustos.","Allergens, no surprises.")}</b> ${L("Escolha a restrição e veja, prato a prato, o que pode e o que não pode, sempre com o porquê (“fritadeira compartilhada”, “leite cru”). Aparece também o que dá pedindo “sem…”, para a cozinha saber logo.","Pick the restriction and see, dish by dish, what’s suitable and what isn’t, always with the reason (“shared fryer”, “raw milk”). It also shows what works by asking “without…”, so the kitchen knows straight away.")}</li>
@@ -2712,16 +2697,15 @@ function pMito(){
       <li><b>${L("Três línguas.","Three languages.")}</b> ${L("Português, inglês e francês, com um toque, para quando o turista quer ler com os próprios olhos.","Portuguese, English and French, one tap away, for when a tourist wants to read it for themselves.")}</li>
       <li><b>${L("Só da sua casa.","Just your house.")}</b> ${L("Cada casa tem o seu Salva, com acesso só para a equipa.","Each house has its own Salva, with access for the team only.")}</li></ul></div>
     <div class="mbox"><div class="eyebrow">${L("E mais…","And more…")}</div><h3 class="mvh">Salva Pop ✨</h3><p>${L("Um jogo de perguntas sobre a carta e a cozinha, com a Rolha a fazer companhia. Tem o Desafio da harmonização, um dicionário do vinho e um mini-curso sobre como se faz o vinho. Sem ranking: é para aprender brincando, nos dias mais calmos.","A quiz on the list and the kitchen, with the Cork keeping you company. It has the Pairing challenge, a wine dictionary and a mini course on how wine is made. No ranking: it’s for learning through play, on quieter days.")}</p></div></div>
-    <div class="mbox"><div class="eyebrow">${L("Em sala, com a Pri","On the floor, with Pri")}</div><h3 class="mvh">${L("Formação adaptada à sua equipa","Training shaped to your team")}</h3><p>${L("Dada por mim, Priscila Lopes, atualmente Chefe de Sala e Sommelier na Baixa do Porto. Cada aula junta uma parte que serve a qualquer casa e um exemplo desta carta. Na formação presencial, fazemos a prática juntos.","Given by me, Priscila Lopes, currently Head of Floor and Sommelier in downtown Porto. Each lesson pairs a part that works for any house with an example from this menu. In the in-person session, we do the practice together.")}</p></div>
-    ${AULAS_SALA.map(a=>fold(tx(a.area),tx(a.t),`<p>${tx(a.ab)}</p><ol class="legend-list">${a.passos.map(([h,d],i)=>`<li><i>${i+1}</i><span><b>${tx(h)}.</b> ${tx(d)}</span></li>`).join("")}</ol><p><b>${L("Nesta casa","In this house")}:</b> ${tx(a.local).replace(/^Na nossa carta, |^On our list, |^Aqui: |^Here: /,"")}</p><p><b>${L("Para praticar","To practise")}:</b> ${tx(a.pratica)}</p>`)).join("")}
-    <div><div class="sec-h"><div class="eyebrow">${L("Perguntas que os clientes sempre nos fazem","Questions guests always ask us")}</div><h2>${L("E o que responder","And what to answer")}</h2></div>
+    <div class="exsv"><div class="sec-h"><div class="eyebrow">${L("2 · A base","2 · The groundwork")}</div><h2>${L("Tudo conferido, com a Pri","All checked, with Pri")}</h2></div>
+    <div class="mbox"><h3 class="mvh">${L("Se não está confirmado, não entra","If it isn’t confirmed, it isn’t in")}</h3><p>${L("Antes de um prato aparecer no Salva, eu vou à casa e confiro tudo com a cozinha: o que leva, como se faz e o que cada pessoa pode ou não comer. Nos vinhos, cada ficha tem fontes. Assim a equipa pode confiar no que lê e responder com segurança.","Before a dish appears in Salva, I visit the house and check everything with the kitchen: what’s in it, how it’s made and what each guest can or can’t eat. For the wines, every sheet has sources. So the team can trust what it reads and answer with confidence.")}</p></div>
+    <div class="mbox"><h3 class="mvh">${L("Formação adaptada à sua equipa","Training shaped to your team")}</h3><p>${L("Dada por mim, Priscila Lopes, atualmente Chefe de Sala e Sommelier na Baixa do Porto. Juntamos o Salva à prática em sala, com a carta e os pratos da sua casa.","Given by me, Priscila Lopes, currently Head of Floor and Sommelier in downtown Porto. We bring Salva together with hands-on practice on the floor, using your own menu and dishes.")}</p></div></div>
+    <div class="exsv"><div class="sec-h"><div class="eyebrow">${L("3 · A sua casa no Salva","3 · Your house in Salva")}</div><h2>${L("O que a equipa sabe sobre esta casa","What the team knows about this house")}</h2></div>
+    <div class="mbox"><div class="eyebrow">${L("Perguntas que os clientes sempre fazem","Questions guests always ask")}</div><h3 class="mvh">${L("E o que responder","And what to answer")}</h3>
       <div class="words">${CASA.faq.map(([q,a])=>`<div class="wpair"><p class="yes">${tx(q)}</p><p>${tx(a)}</p></div>`).join("")}</div></div>
-    ${pConceito(true)}
     <div class="mbox"><div class="eyebrow">${L("Clássicos da casa","House classics")}</div><ul class="cls">${CASA.classicos.map(([e,t])=>`<li>${tx(t)}</li>`).join("")}</ul></div>
     <div class="mbox"><div class="eyebrow">${L("Regras da sala","House rules")}</div><h3 class="mvh">${L("O que vale em todos os serviços","What holds in every service")}</h3><ol class="legend-list">${CASA.regras.map((r,i)=>`<li><i>${i+1}</i><span>${tx(r)}</span></li>`).join("")}</ol></div>
-    ${fold(L("A cozinha","The kitchen"),L("Tacho, forno e grelha","Pot, oven and grill"),`<p>${tx(CASA.cozinha)}</p>`)}
-    ${fold(L("O nome","The name"),L("Por que Salvia","Why Salvia"),`<p>${tx(CASA.nome)}</p>`)}
-    ${fold(L("O espaço","The space"),L("Detalhes que dão conversa","Details worth a chat"),`<div class="hgrid">${CASA.espaco.map(([t,d])=>`<div class="hcard"><p class="hq">${tx(t)}</p><p>${tx(d)}</p></div>`).join("")}</div>`)}
+    ${fold(L("O espaço","The space"),L("Detalhes que dão conversa","Details worth a chat"),`<div class="hgrid">${CASA.espaco.map(([t,d])=>`<div class="hcard"><p class="hq">${tx(t)}</p><p>${tx(d)}</p></div>`).join("")}</div>`)}</div>
   </section>`;
 }
 
@@ -5369,7 +5353,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
 const more=$("#more");
 function renderBnav(){
   const inBar=BNAV.some(([id])=>id===cur)||cur==="descobrir";
-  const bn=BNAV.filter(([id])=>!isLocked(id)); $("#bnav").style.gridTemplateColumns=`repeat(${bn.length+1},minmax(0,1fr))`;
+  const bn=BNAV.filter(([id])=>!isLocked(id)); if(typeof NAV_ORDEM!=="undefined") bn.sort((x,y)=>NAV_ORDEM.indexOf(x[0])-NAV_ORDEM.indexOf(y[0])); $("#bnav").style.gridTemplateColumns=`repeat(${bn.length+1},minmax(0,1fr))`;
   $("#bnav").innerHTML = bn.map(([id,t])=>`<button data-tab="${id}" ${cur===id||(id==="vinhos"&&(cur==="descobrir"||cur==="mulheres"))?'aria-current="page"':""}>${icon(id)}<span>${tx(t)}</span></button>`).join("")+`<button data-more ${!inBar?'aria-current="page"':""}>${icon("mais")}<span>${L("Mais","More")}</span></button>`;
   $("#bnav").setAttribute("aria-label",L("Navegação principal","Main navigation"));
 }
@@ -5402,7 +5386,8 @@ function renderChrome(){
   { const vn=String(EDICAO.versao||"").replace(/^v/i,""), dt=String(EDICAO.data||"").split("-").reverse().join(".");
     $("#fver").textContent=`Salva · ${tx(EDICAO.ed)}`; } $("#tabsnav").setAttribute("aria-label",u.nav);
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===LANG)));
-  $("#tablist").innerHTML = TABS.filter(t=>!t.soon&&!t.hide&&!(t.id&&isLocked(t.id))&&(t.id!=="cocktails"||ckHas())).map(t=>isLocked(t.id)?`<button class="tab" disabled title="${L("Fechado por enquanto","Locked for now")}">🔒 ${I2(t.n)}</button>`:t.sep?`<span class="tab-sep" aria-hidden="true"></span>`:`<button class="tab" data-tab="${t.id}"${cur===t.id||(t.id==="vinhos"&&cur==="descobrir")?' aria-current="page"':""}>${I2(t.n)}${t.soon?` <span class="soon">${u.soon}</span>`:""}</button>${t.id==="vinhos"?`<a class="tab" href="mapa.html" style="text-decoration:none">${L("Mapa","Map")}</a>`:""}`).join(""); /* v175: Mapa e Carta de comida também na barra de cima (ecrãs largos, sem barra de baixo) */
+  const NAVT=typeof NAV_ORDEM!=="undefined"?NAV_ORDEM.map(id=>TABS.find(x=>x.id===id)).filter(Boolean):TABS; /* 18 dez: a edição pode dar a ordem da barra */
+  $("#tablist").innerHTML = NAVT.filter(t=>!t.soon&&!t.hide&&!(t.id&&isLocked(t.id))&&(t.id!=="cocktails"||ckHas())).map(t=>isLocked(t.id)?`<button class="tab" disabled title="${L("Fechado por enquanto","Locked for now")}">🔒 ${I2(t.n)}</button>`:t.sep?`<span class="tab-sep" aria-hidden="true"></span>`:`<button class="tab" data-tab="${t.id}"${cur===t.id||(t.id==="vinhos"&&cur==="descobrir")?' aria-current="page"':""}>${I2(t.n)}${t.soon?` <span class="soon">${u.soon}</span>`:""}</button>${t.id==="vinhos"?`<a class="tab" href="mapa.html" style="text-decoration:none">${L("Mapa","Map")}</a>`:""}`).join(""); /* v175: Mapa e Carta de comida também na barra de cima (ecrãs largos, sem barra de baixo) */
 }
 function render(){ if(typeof atPar==='function') requestAnimationFrame(atPar);
   /* v224 (Pri, 10 dez): A mesa e Aprender a harmonizar vivem no Salva Pop; links antigos vão para lá */
