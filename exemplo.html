@@ -1744,16 +1744,16 @@ const L = (pt,en)=> LANG==="en"?en:LANG==="fr"?(FRT[pt]??en):pt;
 const I2 = a=> LANG==="pt"?a[0]:LANG==="fr"?(FRT[a[0]]??a[1]):a[1];   /* pares [pt,en] */
 
 const UI = {
-  pt:{eyebrow:"Restaurante de exemplo · Porto", title:"Salva<em>.</em>",
+  pt:{eyebrow:"Restaurante Salvia · Porto", title:"Salva<em>.</em>",
     lede:"A preparação da sala antes do serviço: o que vendemos, quem o faz e como se conta à mesa. Feito por Priscila Lopes.",
-    foot1:(CARTA_ATUAL?"Carta em vigor desde abril de 2026.":"Carta de exemplo."),
+    foot1:(CARTA_ATUAL?"Carta em vigor desde abril de 2026.":""),
     foot2:"", foot3:"Feito por Priscila Lopes.", nav:"Seções", dlg:"Ficha do vinho", soon:"em breve"},
-  en:{eyebrow:"Sample restaurant · Porto", title:"Salva<em>.</em>",
+  en:{eyebrow:"Restaurante Salvia · Porto", title:"Salva<em>.</em>",
     lede:"The floor team’s preparation before service: what we sell, who makes it and how to tell it at the table. Made by Priscila Lopes.",
-    foot1:(CARTA_ATUAL?"List in effect since April 2026.":"Sample list."),
+    foot1:(CARTA_ATUAL?"List in effect since April 2026.":""),
     foot2:"", foot3:"Made by Priscila Lopes.", nav:"Sections", dlg:"Wine sheet", soon:"soon"}
 };
-UI.fr=Object.assign({},UI.en,{eyebrow:"Restaurant d’exemple · Porto",nav:"Sections",dlg:"Fiche du vin",soon:"bientôt",foot1:(CARTA_ATUAL?"Carte en vigueur depuis avril 2026.":"Carte d’exemple."),foot3:"Fait par Priscila Lopes."});
+UI.fr=Object.assign({},UI.en,{eyebrow:"Restaurante Salvia · Porto",nav:"Sections",dlg:"Fiche du vin",soon:"bientôt",foot1:(CARTA_ATUAL?"Carte en vigueur depuis avril 2026.":""),foot3:"Fait par Priscila Lopes."});
 const SEC = {
   esp:{n:["Espumantes","Sparkling"],c:"--esp",s:["Espumante","Sparkling"]}, bra:{n:["Brancos","Whites"],c:"--bra",s:["Branco","White"]},
   lar:{n:["Laranjas","Skin-contact"],c:"--lar",s:["Laranja","Orange"]}, ros:{n:["Rosés","Rosés"],c:"--ros",s:["Rosé","Rosé"]},
@@ -2295,7 +2295,7 @@ const EXEMPLO_AVISO = P("Demonstração","Demo");
 })();
 const CASA = {
   factos:[
-    [P("Onde","Where"),P("Zona ribeirinha do Porto (endereço de exemplo)","Porto riverside (sample address)")],
+    [P("Onde","Where"),P("Zona ribeirinha do Porto","Porto riverside")],
     [P("Lugares","Seats"),P("42","42")],
     [P("O nome","The name"),P("Salvia é o nome latino da sálvia, a planta que deu nome ao Salva","Salvia is Latin for sage, the plant that gave Salva its name")],
     [P("Carta","Menu"),P("Bacalhau, polvo, peixe grelhado e pratos do Porto, como as tripas","Salt cod, octopus, grilled fish and Porto dishes such as tripe")]
@@ -2331,7 +2331,7 @@ const CASA = {
   falta:[]
 };
 const QUADRO = {
-  fonte:P("Quadro de alergénios da Restaurante Salvia","Restaurante Salvia allergen chart"),
+  fonte:P("Quadro de alergénios do Restaurante Salvia","Restaurante Salvia allergen chart"),
   validado:true, dataVal:"2026-12-18",
   cols:[
     {id:"gluten",g:"al",e:"🌾",t:P("Glúten","Gluten")},
@@ -2481,8 +2481,8 @@ const AULAS_SALA = [
 ];
 const PRATOS = {
   rascunho:false,
-  nome:P("Carta de exemplo","Sample menu"),
-  fonte:P("carta da Restaurante Salvia","Restaurante Salvia menu"),
+  nome:P("A nossa carta","Our menu"),
+  fonte:P("carta do Restaurante Salvia","Restaurante Salvia menu"),
   intro:P("Pela ordem da mesa, das entradas à sobremesa. Toque num prato para ver o que leva, como se faz e o vinho que recomendamos.","In table order, from starters to dessert. Tap a dish to see what’s in it, how it’s made and the wine we recommend."),
   momentos:[
     {id:"entradas", t:P("Entradas","Starters"), dica:null, pratos:[
@@ -2678,10 +2678,11 @@ function pMito(){
 .exdia .exh{font-family:var(--display);color:var(--moss);font-size:17px}
 .exdia p{margin:2px 0 0}
 @media (min-width:900px){.exarc{max-width:380px}}
+@media (min-width:1101px){.mito .mhero>.exarc{grid-column:2;grid-row:1 / -1;align-self:start;justify-self:end;width:100%}}
 </style><section class="panel mito">
     <div class="mhero">
-      <div class="sec-h"><div class="eyebrow">${L("Demonstração do Salva","A Salva demo")}</div><h2>Restaurante Salvia</h2>
-      <p>${L("Um restaurante de exemplo no Porto, com cozinha do Norte, para você ver o Salva por dentro. O Salva é a app que a equipa de sala abre no telemóvel ou no iPad, a meio do serviço, quando a mesa pergunta e a resposta tem de vir logo.","A sample restaurant in Porto, with northern cooking, so you can see Salva from the inside. Salva is the app the floor team opens on a phone or iPad, mid-service, when the table asks and the answer has to come straight away.")}</p></div>
+      <div class="sec-h"><div class="eyebrow">${L("Cozinha do Norte · Porto","Northern cooking · Porto")}</div><h2>Restaurante Salvia</h2>
+      <p>${L("Uma casa no Porto, montada para você ver o Salva por dentro. O Salva é a app que a equipa de sala abre no telemóvel ou no iPad, a meio do serviço, quando a mesa pergunta e a resposta tem de vir logo.","A house in Porto, set up so you can see Salva from the inside. Salva is the app the floor team opens on a phone or iPad, mid-service, when the table asks and the answer has to come straight away.")}</p></div>
       ${IMGS["ex-capa"]?`<figure class="exarc"><div class="exarc-f"><img src="${IMGS["ex-capa"]}" alt="${esc(L("A sala: paredes de madeira escura, gravuras a preto e branco, mesas com toalha branca e a cozinha ao fundo","The dining room: dark wood walls, black-and-white prints, white-clothed tables and the kitchen at the back"))}" loading="lazy"></div><figcaption><span><i>Fig. 1</i>${L("A sala","The room")}</span><span>${L("Imagem ilustrativa","Illustrative image")}</span></figcaption></figure>`:""}
       <dl class="mfacts">${CASA.factos.map(([k,v])=>`<div><dt>${tx(k)}</dt><dd>${tx(v)}</dd></div>`).join("")}</dl>
     </div>
@@ -2703,9 +2704,7 @@ function pMito(){
     <div class="exsv"><div class="sec-h"><div class="eyebrow">${L("3 · A sua casa no Salva","3 · Your house in Salva")}</div><h2>${L("O que a equipa sabe sobre esta casa","What the team knows about this house")}</h2></div>
     <div class="mbox"><div class="eyebrow">${L("Perguntas que os clientes sempre fazem","Questions guests always ask")}</div><h3 class="mvh">${L("E o que responder","And what to answer")}</h3>
       <div class="words">${CASA.faq.map(([q,a])=>`<div class="wpair"><p class="yes">${tx(q)}</p><p>${tx(a)}</p></div>`).join("")}</div></div>
-    <div class="mbox"><div class="eyebrow">${L("Clássicos da casa","House classics")}</div><ul class="cls">${CASA.classicos.map(([e,t])=>`<li>${tx(t)}</li>`).join("")}</ul></div>
-    <div class="mbox"><div class="eyebrow">${L("Regras da sala","House rules")}</div><h3 class="mvh">${L("O que vale em todos os serviços","What holds in every service")}</h3><ol class="legend-list">${CASA.regras.map((r,i)=>`<li><i>${i+1}</i><span>${tx(r)}</span></li>`).join("")}</ol></div>
-    ${fold(L("O espaço","The space"),L("Detalhes que dão conversa","Details worth a chat"),`<div class="hgrid">${CASA.espaco.map(([t,d])=>`<div class="hcard"><p class="hq">${tx(t)}</p><p>${tx(d)}</p></div>`).join("")}</div>`)}</div>
+    </div>
   </section>`;
 }
 
